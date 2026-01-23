@@ -1,4 +1,3 @@
-import { IoEarSharp } from "react-icons/io5"
 import Leave from "../models/Leave.js"
 
 export const applyLeave = async (req, res) => {
