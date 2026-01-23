@@ -50,12 +50,20 @@ export const login = async (req, res) => {
         const token = jwt.sign({ id: user._id, role: user.role }, process.env.SECRET_KEY, {
             expiresIn: "2d"
         })
+        // res.cookie("token", token, {
+        //     httpOnly: true,        // prevents JS access
+        //     secure: false,         // true in production (HTTPS)
+        //     sameSite: "lax",       // or "none" with secure:true
+        //     maxAge: 24 * 60 * 60 * 1000 // 1 day
+        // })
+
         res.cookie("token", token, {
-            httpOnly: true,        // prevents JS access
-            secure: false,         // true in production (HTTPS)
-            sameSite: "lax",       // or "none" with secure:true
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "None",
             maxAge: 24 * 60 * 60 * 1000 // 1 day
-        })
+        });
+
         res.status(200).json({ message: "User logged in successfully", user })
     } catch (error) {
         console.log(error.message)
